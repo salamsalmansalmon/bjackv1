@@ -1,0 +1,49 @@
+import random
+
+#draw 2 kartu awal
+player_cards: list[int] = [random.randint(1,11) for i in range(2)]
+dealer_cards: list[int] = [random.randint(1,11) for i in range(2)]
+print("Kartu Pemain: ", *player_cards, sep=' ')
+print(f"Kartu Dealer: ", dealer_cards[0], ", ?", sep='')
+
+#giliran pemain
+while True:
+  if sum(player_cards)>21:
+    print("You are busted!")
+    break
+
+  player_turn = int(input("Ketik 1 bila ingin HIT, Ketik 0 bila ingin STAY: "))
+  if player_turn == 1:
+    player_cards.append(random.randint(1,11))
+    print("Kartu Pemain: ", *player_cards, sep=' ')
+    print("Jumlah kartu pemain:", sum(player_cards))
+  elif player_turn == 0:
+    break
+  else:
+    print("Pilihan tidak valid!")
+
+#giliran dealer
+
+if sum(player_cards)<=21:
+  print("\n DEALER's TURN")
+  print("Kartu Dealer: ", *dealer_cards, sep=' ')
+  while sum(dealer_cards)<17:
+    dealer_cards.append(random.randint(1,11))
+    print("Dealer draw")
+    print("Kartu Dealer: ", *dealer_cards, "Total:" , sum(dealer_cards),sep=' ')
+    print("Jumlah kartu Dealer: ", sum(dealer_cards))
+
+
+#winner check
+  if sum(dealer_cards)>21:
+    print("Dealer busted!")
+  elif sum(player_cards)>sum(dealer_cards):
+    print("Player win!")
+  elif sum(dealer_cards)>sum(player_cards):
+    print("Dealer win!")
+  else:
+    print("It's a draw")
+
+
+
+
